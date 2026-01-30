@@ -1,4 +1,4 @@
-import { MongoClient } from "mongodb";
+import { Db, MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI as string;
 
@@ -8,7 +8,7 @@ export async function connectDB() {
     try {
         client = new MongoClient(uri);
         await client.connect()
-        const db = client.db("ecommerce");
+        const db: Db = client.db("ecommerce");
         console.log("Database connected")
         return db;
     } catch (error) {
